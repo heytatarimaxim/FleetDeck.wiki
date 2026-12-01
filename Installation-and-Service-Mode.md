@@ -56,3 +56,24 @@ When running elevated via `--service`:
 ## 5. OTA Agent Updates
 
 Admins can push agent updates from **Admin -> Devices** (`/admin/devices`) via `POST /api/admin/ota/broadcast`, distributing the latest `agent.py` served by `/agent.py`.
+
+## Restarting an Offline Agent (Windows)
+
+If a Windows endpoint shows offline in FleetDeck, open **PowerShell as Administrator** on that machine and check the service:
+
+```powershell
+Get-Service FleetDeck* | Format-Table Name, Status, StartType
+```
+
+Restart the service to reconnect immediately:
+
+```powershell
+Restart-Service FleetDeckElevation
+```
+
+If the service is not installed or you need to see live stdout/errors, check running Python processes and run `agent.py` in the foreground:
+
+```powershell
+Get-CimInstance Win32_Process -Filter "Name like 'python%'" | Select-Object ProcessId, CommandLine
+Test-NetConnection <HUB_IP> -Port 3030
+```

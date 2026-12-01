@@ -1,6 +1,6 @@
 # FleetDeck Wiki
 
-FleetDeck is a self-hosted remote desktop and fleet management tool for Windows endpoints, built on a single-file Node.js hub (`server/server.js`), a browser UI (`server/public/index.html`), and a Python Windows agent (`agent/agent.py`). Current release: `v2.8.0`.
+FleetDeck is a self-hosted remote desktop and fleet management tool for Windows endpoints, built on a single-file Node.js hub (`server/server.js`), a browser UI (`server/public/index.html`), and a Python Windows agent (`agent/agent.py`). Current release: `v2.10.3`.
 
 ## Architecture Overview
 
@@ -17,5 +17,7 @@ Agents open an outbound WebSocket connection to the hub using an enrollment toke
 - [[Installation and Service Mode]]
 - [[Remote Console and Input]]
 - [[Help Desk (Ctrl+H)]]
+- [[Script Library]]
+- [[Duty Roster and Health Alerts]]
 - [[Hub Configuration and Reverse Proxy]]
 - [[Roles and REST API]]
